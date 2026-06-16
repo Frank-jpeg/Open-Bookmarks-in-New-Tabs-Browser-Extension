@@ -37,3 +37,9 @@ https://obntlocal@example.com/
 ## 可选备份
 
 运行 `backup-edge-bookmarks.ps1` 可以把 Edge 各配置档的原始 `Bookmarks` 文件复制到 `D:\临时备份`。
+
+## GitHub 更新
+
+选项页可以从 `version.json` 检查 GitHub 上的版本，并下载仓库 zip。
+
+下载后解压覆盖本地扩展文件夹，再到 `edge://extensions/` 点本扩展的刷新按钮。
