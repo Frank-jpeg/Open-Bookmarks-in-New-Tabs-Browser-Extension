@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "安全收藏夹新标签打开",
+  "name": "新标签页打开书签",
   "version": "0.3.0",
   "description": "让收藏夹左键在新标签打开。本地工作，带备份、恢复和旧扩展残留修复。",
   "permissions": [
@@ -19,7 +19,7 @@
     "type": "module"
   },
   "action": {
-    "default_title": "安全收藏夹新标签打开",
+    "default_title": "新标签页打开书签",
     "default_icon": {
       "16": "icon-16.png",
       "32": "icon-32.png",
