@@ -17,10 +17,12 @@
 浏览器没有“收藏夹左键点击事件”。本扩展启用后会把可处理收藏夹改写成：
 
 ```text
-https://obntlocal@example.com/
+https://mario@example.com/
 ```
 
-点击收藏夹时，`declarativeNetRequest` 捕获 `obntlocal@` 导航并重定向为一个假下载。后台脚本捕获下载事件后立即取消下载，再用 `chrome.tabs.create` 打开原网址。
+点击收藏夹时，`declarativeNetRequest` 捕获 `mario@` 导航并重定向为一个假下载。后台脚本捕获下载事件后立即取消下载，再用 `chrome.tabs.create` 打开原网址。
+
+默认前缀是 `mario`。旧版本留下的 `obntlocal@` 会在重新接管时迁移为 `mario@`。
 
 ## 安装
 

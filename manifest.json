@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "新标签页打开书签",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "让收藏夹左键在新标签打开。本地工作，带备份、恢复和旧扩展残留修复。",
   "permissions": [
     "alarms",

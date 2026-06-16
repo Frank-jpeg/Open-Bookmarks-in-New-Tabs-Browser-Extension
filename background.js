@@ -1,4 +1,5 @@
-const MARKER_USERNAME = 'obntlocal';
+const MARKER_USERNAME = 'mario';
+const LEGACY_MARKER_USERNAMES = ['obntlocal'];
 const FAKE_DOWNLOAD_URL = 'data:application/octet-stream,safe-bookmark-new-tab';
 
 const STORAGE = {
@@ -124,6 +125,12 @@ async function markBookmark(node, backup) {
   if (alreadyOriginal) {
     if (!backup[node.id]) {
       backup[node.id] = makeBackupEntry(node, alreadyOriginal, node.url);
+    }
+    const desiredMarkedUrl = createMarkedUrl(alreadyOriginal);
+    if (desiredMarkedUrl && desiredMarkedUrl !== node.url) {
+      backup[node.id] = makeBackupEntry(node, alreadyOriginal, desiredMarkedUrl);
+      await updateBookmarkUrl(node.id, desiredMarkedUrl);
+      return 'migrated';
     }
     return 'alreadyMarked';
   }
@@ -288,7 +295,8 @@ function getNavigationUrl(url) {
 function undoOwnMarkedUrl(url) {
   const urlObject = tryCreateUrl(url);
   if (!urlObject) return null;
-  if (urlObject.username !== MARKER_USERNAME || urlObject.password) return null;
+  if (urlObject.password) return null;
+  if (!getAllowedMarkerUsernames().includes(urlObject.username)) return null;
 
   urlObject.username = '';
   return urlObject.href;
@@ -430,10 +438,18 @@ function createResult(type) {
     type,
     marked: 0,
     alreadyMarked: 0,
+    migrated: 0,
     skipped: 0,
     restored: 0,
     repaired: 0,
     untouched: 0,
     failed: 0
   };
+}
+
+function getAllowedMarkerUsernames() {
+  return Array.from(new Set([
+    MARKER_USERNAME,
+    ...LEGACY_MARKER_USERNAMES
+  ]));
 }

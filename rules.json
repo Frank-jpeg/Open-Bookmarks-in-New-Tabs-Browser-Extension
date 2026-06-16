@@ -3,7 +3,7 @@
     "id": 1,
     "priority": 1,
     "condition": {
-      "regexFilter": "^https?://obntlocal@",
+      "regexFilter": "^https?://(mario|obntlocal)@",
       "resourceTypes": [
         "main_frame"
       ]
