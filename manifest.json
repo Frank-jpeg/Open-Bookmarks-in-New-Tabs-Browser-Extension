@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "安全收藏夹新标签打开",
+  "version": "0.1.0",
+  "description": "让收藏夹左键在新标签打开。本地工作，带备份、恢复和旧扩展残留修复。",
+  "permissions": [
+    "alarms",
+    "bookmarks",
+    "declarativeNetRequest",
+    "downloads",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "安全收藏夹新标签打开"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "marked_bookmark_navigation",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  }
+}
