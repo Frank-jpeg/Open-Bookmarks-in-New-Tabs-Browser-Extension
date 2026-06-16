@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>安全收藏夹新标签打开</title>
+    <link rel="stylesheet" href="options-v0.3.0.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div class="brand-block">
+          <img class="brand-icon" src="icon-48.png" alt="">
+          <div>
+            <p class="eyebrow">本地收藏夹工具</p>
+            <h1>安全收藏夹新标签打开</h1>
+            <p id="summary" class="summary">正在读取状态...</p>
+          </div>
+        </div>
+        <button id="toggle" class="button button-primary" type="button">读取中</button>
+      </header>
+
+      <section class="status-strip" aria-label="运行状态">
+        <div>
+          <span id="stateDot" class="state-dot"></span>
+          <strong id="stateText">读取中</strong>
+        </div>
+        <span>版本 <b id="currentVersion">-</b></span>
+      </section>
+
+      <section class="metric-grid" aria-label="收藏夹状态">
+        <article class="metric-card">
+          <span>收藏夹</span>
+          <strong id="total">-</strong>
+        </article>
+        <article class="metric-card">
+          <span>可处理</span>
+          <strong id="markable">-</strong>
+        </article>
+        <article class="metric-card metric-card-active">
+          <span>已接管</span>
+          <strong id="ownMarked">-</strong>
+        </article>
+        <article class="metric-card">
+          <span>旧残留</span>
+          <strong id="legacyLeftovers">-</strong>
+        </article>
+        <article class="metric-card">
+          <span>跳过</span>
+          <strong id="skipped">-</strong>
+        </article>
+      </section>
+
+      <section class="panel-grid" aria-label="操作">
+        <section class="panel primary-panel">
+          <div class="panel-heading">
+            <h2>常用操作</h2>
+            <p>刷新状态或重新接管新增收藏夹。</p>
+          </div>
+          <div class="button-row">
+            <button id="refresh" class="button button-secondary" type="button">刷新</button>
+            <button id="apply" class="button button-secondary" type="button">重新接管</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <h2>维护</h2>
+            <p>恢复、修复旧扩展残留，或导出备份。</p>
+          </div>
+          <div class="button-row">
+            <button id="restore" class="button button-secondary" type="button">恢复原网址</button>
+            <button id="repairLegacy" class="button button-secondary" type="button">修复旧残留</button>
+            <button id="downloadBackup" class="button button-secondary" type="button">导出备份</button>
+          </div>
+        </section>
+      </section>
+
+      <section class="panel update-panel" aria-label="更新">
+        <div class="panel-heading">
+          <h2>更新</h2>
+          <p id="updateStatus">未检查更新</p>
+        </div>
+        <div class="button-row">
+          <button id="checkUpdate" class="button button-secondary" type="button">检查更新</button>
+          <button id="downloadUpdate" class="button button-secondary" type="button" disabled>下载新版 zip</button>
+        </div>
+      </section>
+
+      <section class="note" aria-label="说明">
+        <p>启用后只接管普通 http/https 收藏夹；特殊协议、带用户名或密码的网址会跳过。</p>
+        <p>本扩展不使用外部中转站。</p>
+      </section>
+
+      <p id="message" class="message" role="status"></p>
+    </main>
+    <script src="options-v0.3.0.js"></script>
+  </body>
+</html>

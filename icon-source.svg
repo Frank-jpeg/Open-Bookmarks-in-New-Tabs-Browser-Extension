@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="安全收藏夹新标签打开">
+  <rect width="128" height="128" rx="28" fill="#0F766E"/>
+  <rect x="28" y="22" width="52" height="78" rx="10" fill="#FFFFFF"/>
+  <path d="M40 36H68V82L54 70L40 82V36Z" fill="#0EA5A4"/>
+  <rect x="68" y="54" width="36" height="36" rx="10" fill="#ECFEFF"/>
+  <path d="M80 78L94 64M84 62H96V74" fill="none" stroke="#0F766E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="68" y="54" width="36" height="36" rx="10" fill="none" stroke="#99F6E4" stroke-width="4"/>
+</svg>

@@ -43,3 +43,7 @@ https://obntlocal@example.com/
 选项页可以从 `version.json` 检查 GitHub 上的版本，并下载仓库 zip。
 
 下载后解压覆盖本地扩展文件夹，再到 `edge://extensions/` 点本扩展的刷新按钮。
+
+## UI 资产
+
+图标源文件为 `icon-source.svg`，扩展使用 `icon-16.png`、`icon-32.png`、`icon-48.png`、`icon-128.png`。
