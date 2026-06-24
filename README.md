@@ -26,6 +26,18 @@ https://mario@example.com/
 
 ## 安装
 
+### 直接拖入 zip
+
+1. 下载 `dist/open-bookmarks-new-tabs-0.4.0-direct-install.zip`。
+2. 打开 `edge://extensions/` 或 `chrome://extensions/`。
+3. 打开“开发人员模式”。
+4. 把 zip 文件直接拖进扩展页。
+5. 安装成功后，打开扩展选项页，点“启用”。
+
+这种方式会让浏览器把扩展复制到自己的 `UnpackedExtensions` 目录。安装成功后，原 zip 可以删除；不要手动删除浏览器配置目录里的扩展文件夹。
+
+### 加载源码文件夹
+
 1. 打开 `edge://extensions/` 或 `chrome://extensions/`。
 2. 打开“开发人员模式”。
 3. 选择“加载解压缩的扩展”。
@@ -42,9 +54,17 @@ https://mario@example.com/
 
 ## GitHub 更新
 
-选项页可以从 `version.json` 检查 GitHub 上的版本，并下载仓库 zip。
+选项页可以从 `version.json` 检查 GitHub 上的版本，并下载可直接拖入扩展页的 zip。
 
-下载后解压覆盖本地扩展文件夹，再到 `edge://extensions/` 点本扩展的刷新按钮。
+下载后拖入 `edge://extensions/` 即可安装新版。
+
+## 打包
+
+运行下面的命令会生成可直接拖入扩展页的 zip：
+
+```bash
+./scripts/build-direct-install-zip.sh
+```
 
 ## UI 资产
 
