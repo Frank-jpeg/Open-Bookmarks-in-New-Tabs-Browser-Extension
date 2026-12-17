@@ -1,6 +1,12 @@
 # 新标签页打开书签
 
+[![一键下载安装包](https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-%E6%9C%80%E6%96%B0%E5%AE%89%E8%A3%85%E5%8C%85-2ea44f?style=for-the-badge)](https://github.com/Frank-jpeg/Open-Bookmarks-in-New-Tabs-Browser-Extension/releases/latest/download/open-bookmarks-new-tabs-direct-install.zip)
+[![版本](https://img.shields.io/github/v/release/Frank-jpeg/Open-Bookmarks-in-New-Tabs-Browser-Extension?style=for-the-badge)](https://github.com/Frank-jpeg/Open-Bookmarks-in-New-Tabs-Browser-Extension/releases/latest)
+
 这是一个本地版 Chrome/Edge MV3 扩展，用来让原生收藏夹左键在新标签打开。
+
+> **想直接用？** 点上面「下载安装包」拿到 zip，打开 `edge://extensions/`（或 `chrome://extensions/`）→ 打开「开发人员模式」→ 把 zip 直接拖进去。
+> **不要点 Code → Download ZIP**，那是源码包，不能直接拖入安装。
 
 ## 设计
 
@@ -28,7 +34,7 @@ https://mario@example.com/
 
 ### 直接拖入 zip
 
-1. 下载 `dist/open-bookmarks-new-tabs-0.4.0-direct-install.zip`。
+1. 下载安装包：[open-bookmarks-new-tabs-direct-install.zip](https://github.com/Frank-jpeg/Open-Bookmarks-in-New-Tabs-Browser-Extension/releases/latest/download/open-bookmarks-new-tabs-direct-install.zip)（也可以去 [Releases](https://github.com/Frank-jpeg/Open-Bookmarks-in-New-Tabs-Browser-Extension/releases/latest) 下载带版本号的 zip）。
 2. 打开 `edge://extensions/` 或 `chrome://extensions/`。
 3. 打开“开发人员模式”。
 4. 把 zip 文件直接拖进扩展页。
