@@ -72,6 +72,14 @@ https://mario@example.com/
 ./scripts/build-direct-install-zip.sh
 ```
 
+## 发版
+
+```bash
+./scripts/publish-release.sh
+```
+
+会重新打包并创建 `v<版本>` 的 GitHub Release，同时上传两份资产：带版本号的 zip，以及固定文件名 `open-bookmarks-new-tabs-direct-install.zip`。README 顶部的下载按钮指向固定文件名的 latest 链接，所以发版时两份都要上传（脚本已处理）。
+
 ## UI 资产
 
 图标源文件为 `icon-source.svg`，扩展使用 `icon-16.png`、`icon-32.png`、`icon-48.png`、`icon-128.png`。
