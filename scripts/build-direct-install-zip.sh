@@ -15,6 +15,7 @@ rm -f "$OUTPUT"
     -x '_metadata/*' \
     -x 'dist/*' \
     -x 'scripts/*' \
+    -x 'tests/*' \
     -x '.gitignore' \
     -x '*.crx' \
     -x '*.pem' \
