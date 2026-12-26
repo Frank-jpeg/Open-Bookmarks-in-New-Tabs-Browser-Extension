@@ -19,6 +19,7 @@ chrome.runtime.onInstalled.addListener(async () => {
 
 chrome.runtime.onStartup.addListener(async () => {
   await ensureDefaults();
+  await cleanupFakeDownloads();
 });
 
 chrome.action.onClicked.addListener(() => {
@@ -43,6 +44,7 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
 
 setupKeepAlive();
 ensureDefaults();
+cleanupFakeDownloads();
 
 async function handleMessage(message) {
   switch (message?.type) {
@@ -246,10 +248,28 @@ async function handleDownloadCreated(downloadItem) {
     getNavigationUrl(downloadItem.url) ||
     getNavigationUrl(downloadItem.finalUrl);
 
-  if (!navigationUrl) return;
+  if (!navigationUrl && !isFakeDownload(downloadItem)) return;
 
   await safeRemoveDownload(downloadItem.id);
-  await chrome.tabs.create({ url: navigationUrl });
+  if (navigationUrl) await chrome.tabs.create({ url: navigationUrl });
+}
+
+function isFakeDownload(downloadItem) {
+  return downloadItem.url === FAKE_DOWNLOAD_URL ||
+    downloadItem.finalUrl === FAKE_DOWNLOAD_URL;
+}
+
+async function cleanupFakeDownloads() {
+  try {
+    const matches = await Promise.all([
+      chrome.downloads.search({ url: FAKE_DOWNLOAD_URL }),
+      chrome.downloads.search({ finalUrl: FAKE_DOWNLOAD_URL })
+    ]);
+    const ids = new Set(matches.flat().filter(isFakeDownload).map((item) => item.id));
+    for (const id of ids) await safeRemoveDownload(id);
+  } catch (error) {
+    console.warn('[新标签页打开书签] 无法查找残留假下载', error);
+  }
 }
 
 function handleUncaughtMarkedNavigation(tabId, changeInfo, tab) {
@@ -267,13 +287,25 @@ function handleUncaughtMarkedNavigation(tabId, changeInfo, tab) {
 async function safeRemoveDownload(downloadId) {
   try {
     await chrome.downloads.cancel(downloadId);
-  } catch {}
+  } catch (error) {
+    console.warn('[新标签页打开书签] 无法取消假下载', downloadId, error);
+  }
   try {
+    // cancel() resolves after the download reaches a terminal state. A tiny
+    // data URL may have completed first, so inspect it before erasing its ID.
+    const [item] = await chrome.downloads.search({ id: downloadId });
+    if (!item) return;
+    if (item.state === 'in_progress') {
+      throw new Error('Fake download is still in progress');
+    }
+    if (item.state === 'complete' && item.exists !== false) {
+      await chrome.downloads.removeFile(downloadId);
+    }
+    // Keep the record when file removal fails so the next startup can retry.
     await chrome.downloads.erase({ id: downloadId });
-  } catch {}
-  try {
-    await chrome.downloads.removeFile(downloadId);
-  } catch {}
+  } catch (error) {
+    console.warn('[新标签页打开书签] 无法清理假下载', downloadId, error);
+  }
 }
 
 function createMarkedUrl(url) {
